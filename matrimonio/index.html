@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBF8F1">
-<meta name="app-version" content="20261124221500">
+<meta name="app-version" content="20270101184000">
 <title>Alice e Leandro</title>
+<meta name="description" content="Domenica 13 giugno 2027. Apri il tuo invito e conferma la presenza.">
+<!-- Anteprima del link in chat. Niente og:url: toglierebbe il codice personale ?i= ad alcune app. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Alice e Leandro si sposano!">
+<meta property="og:description" content="Domenica 13 giugno 2027. Apri il tuo invito e conferma la presenza.">
+<meta property="og:image" content="https://henriquez001.github.io/casa/matrimonio/invito-anteprima.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Invito: Alice e Leandro si sposano, domenica 13 giugno 2027">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
@@ -630,7 +642,8 @@ function puoMandare(){ return !!S.inv && (S.inv.anteprima ? !!sposiCas() || prov
 function vistaIniziale(inv){
   if (!inv || inv.anteprima) return 'home';
   var r = inv.risposta;
-  if (aperto()) return dopoNozze() || (r && r.presenza === 'no') ? 'galleria' : 'scatta';
+  // Conta la data, non le prove aperte: prima delle nozze un link personale apre sempre l'invito.
+  if (Date.now() >= NOZZE_T) return dopoNozze() || (r && r.presenza === 'no') ? 'galleria' : 'scatta';
   return r && r.presenza === 'si' ? 'arrivare' : 'home';
 }
 var M = {coda:[], mie:[], inviate:+(store.get('media-inviate') || 0), busy:false, err:'', info:'', items:null, nuovi:[], filtro:'tutte', viewer:-1, rec:null, tutteSfide:false, sfida:'', galErr:'', galT:null, retryT:null};
